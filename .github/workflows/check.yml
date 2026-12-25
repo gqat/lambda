@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  check:
+  ocaml:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -21,9 +21,15 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.5"
-      - uses: haskell-actions/setup@v2
-        with:
-          ghc-version: "9.10.3"
+      - run: opam exec -- sh check.sh */*.ml
+      - name: The drawing is up to date
+        run: git diff --exit-code
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/cache@v4
         with:
           path: ~/.elan
@@ -35,6 +41,4 @@ jobs:
             sh /tmp/elan-init.sh -y --default-toolchain "$(cat lean-toolchain)"
           fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - run: opam exec -- sh check.sh
-      - name: The drawing is up to date
-        run: git diff --exit-code
+      - run: sh check.sh */*.lean
