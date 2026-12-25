@@ -17,6 +17,8 @@
 
 **[types](types)**
 [simple](types/stlc.md) ·
+[typed terms](types/typed.md) ·
+[Hindley–Milner](types/hindley_milner.md) ·
 [System F](types/system_f.md) ·
 [dependent](types/dependent.md) ·
 [pure type systems](types/pts.md) ·
