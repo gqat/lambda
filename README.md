@@ -24,7 +24,8 @@
 [multi types](types/multi.md) ·
 [dependent](types/dependent.md) ·
 [pure type systems](types/pts.md) ·
-[Church encodings](types/church.md)
+[Church encodings](types/church.md) ·
+[seven trees in one](types/seven_trees.md)
 
 **[theorems](theorems)**
 [Church–Rosser](theorems/confluence.md) ·
