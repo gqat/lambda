@@ -32,3 +32,7 @@ Redexes that are not apart need not make a cube. In `(λx. x x) (I I)` there are
 Any two vertices have a common reduct, and there is at most one normal form. This is [Church–Rosser](../theorems/confluence.md), for infinite graphs too. A graph can have no normal form, as `Ω`.
 
 The code builds the finite graphs whole and counts them. It checks both properties on the graphs of the examples, and of every closed term with at most 12 nodes whose graph fits in 100 vertices. Of the infinite ones it only draws the beginning.
+
+## References
+
+- M. Venturini Zilli, [*Reduction graphs in the lambda calculus*](https://doi.org/10.1016/0304-3975(84)90002-1), Theoretical Computer Science 29, 1984.

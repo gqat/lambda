@@ -60,3 +60,7 @@ right   (λx. λy. x) y z  ⟶  (λy′. y) z  ⟶  y
 `λx. λy. x` returns its first argument. With the naive version it returned the second one, only because of how a variable was called.
 
 The name of a bound variable should not matter, `λy. y ≡α λz. z`. So maybe the bound variable should not have a name at all, which is the idea behind de Bruijn indices.
+
+## References
+
+- J. Alama, J. Korbmacher, [*The Lambda Calculus*](https://plato.stanford.edu/entries/lambda-calculus/), Stanford Encyclopedia of Philosophy, with the same problem in section 2.

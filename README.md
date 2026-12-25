@@ -6,7 +6,9 @@
 
 </div>
 
-λ-calculus and type theory. One idea per file, the note is next to the code.
+λ-calculus and type theory. One idea per file, in OCaml, Lean or Haskell, the note is next to the code.
+
+To start somewhere: [capture](terms/capture.md), [de Bruijn](terms/debruijn.md), [evaluation](terms/nbe.md), [simple types](types/stlc.md), and then [why typed programs halt](theorems/halts.md).
 
 **[terms](terms)**
 [capture](terms/capture.md) ·
@@ -39,6 +41,8 @@
 [parallel or](theorems/parallel_or.md)
 
 **[conjectures](conjectures.md)**, some with a claimed answer.
+
+[![Six reduction graphs: a cube, a copied redex, an infinite ladder, two graphs with loops, and a ray](terms/graphs.svg)](terms/graphs.md)
 
 ```sh
 sh check.sh        # runs the examples, checks the proofs
