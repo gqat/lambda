@@ -32,7 +32,8 @@
 [Lawvere](theorems/lawvere.md) ·
 [Scott](theorems/scott.md) ·
 [Böhm](theorems/bohm.md) ·
-[two birds](theorems/mockingbird.md)
+[two birds](theorems/mockingbird.md) ·
+[parallel or](theorems/parallel_or.md)
 
 **[conjectures](conjectures.md)**, some with a claimed answer.
 
