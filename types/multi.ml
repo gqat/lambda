@@ -337,7 +337,9 @@ let () =
 
   rejects "I typed once in δ I" (delta $ id)
     (App_b (Fun_b (App_b (Ax arrow, [ Ax Abs ])), [ Fun_b (Ax Abs) ]));
-  rejects "a variable that is not tight under fun_r" id (Fun_r (Ax arrow));
+  rejects "a body that is not tight under fun_r" k (Fun_r (Fun_b (Ax Abs)));
+  rejects "a variable that is not tight under fun_r" delta
+    (Fun_r (App_b (Ax arrow, [ Ax Abs ])));
   rejects "app_r on a λ" (id $ id) (App_r (Fun_r (Ax Neutral)));
   report "Ω has no head normal form in 1000 steps" (run 1000 omega = None);
 
