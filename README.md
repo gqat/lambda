@@ -31,6 +31,7 @@
 [fixpoints and Curry's paradox](theorems/fixpoint.md) ·
 [Lawvere](theorems/lawvere.md) ·
 [Scott](theorems/scott.md) ·
+[Böhm](theorems/bohm.md) ·
 [two birds](theorems/mockingbird.md)
 
 **[conjectures](conjectures.md)**, some with a claimed answer.
