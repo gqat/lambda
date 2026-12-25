@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 405" role="img" aria-label="reduction graphs of six λ-terms">
+<style>
+.e, .m { fill: none; stroke: #59636e; stroke-width: 2; }
+.m { stroke-dasharray: 3 6; }
+.h { fill: #59636e; }
+.dot { fill: #1f2328; }
+.start { fill: #ffffff; stroke: #1f2328; stroke-width: 3; }
+.nf { fill: #1a7f37; }
+text { fill: #59636e; font: italic 18px Georgia, serif; text-anchor: middle; }
+@media (prefers-color-scheme: dark) {
+.e, .m { stroke: #9198a1; }
+.h { fill: #9198a1; }
+.dot { fill: #f0f6fc; }
+.start { fill: #0d1117; stroke: #f0f6fc; }
+.nf { fill: #3fb950; }
+text { fill: #9198a1; }
+}
+</style>
+<path class="e" d="M150.0 28.0L81.5 75.1"/>
+<path class="h" d="M77.4 77.9L82.3 69.1L87.4 76.5Z"/>
+<path class="e" d="M150.0 28.0L150.0 69.0"/>
+<path class="h" d="M150.0 74.0L145.5 65.0L154.5 65.0Z"/>
+<path class="e" d="M150.0 28.0L218.5 75.1"/>
+<path class="h" d="M222.6 77.9L212.6 76.5L217.7 69.1Z"/>
+<path class="e" d="M70.0 83.0L70.0 134.0"/>
+<path class="h" d="M70.0 139.0L65.5 130.0L74.5 130.0Z"/>
+<path class="e" d="M70.0 83.0L139.1 139.2"/>
+<path class="h" d="M143.0 142.3L133.2 140.1L138.9 133.2Z"/>
+<path class="e" d="M150.0 83.0L80.9 139.2"/>
+<path class="h" d="M77.0 142.3L81.1 133.2L86.8 140.1Z"/>
+<path class="e" d="M150.0 83.0L219.1 139.2"/>
+<path class="h" d="M223.0 142.3L213.2 140.1L218.9 133.2Z"/>
+<path class="e" d="M230.0 83.0L160.9 139.2"/>
+<path class="h" d="M157.0 142.3L161.1 133.2L166.8 140.1Z"/>
+<path class="e" d="M230.0 83.0L230.0 134.0"/>
+<path class="h" d="M230.0 139.0L225.5 130.0L234.5 130.0Z"/>
+<path class="e" d="M70.0 148.0L138.5 195.1"/>
+<path class="h" d="M142.6 197.9L132.6 196.5L137.7 189.1Z"/>
+<path class="e" d="M150.0 148.0L150.0 189.0"/>
+<path class="h" d="M150.0 194.0L145.5 185.0L154.5 185.0Z"/>
+<path class="e" d="M230.0 148.0L161.5 195.1"/>
+<path class="h" d="M157.4 197.9L162.3 189.1L167.4 196.5Z"/>
+<circle class="start" cx="150.0" cy="28.0" r="6"/>
+<circle class="dot" cx="70.0" cy="83.0" r="6"/>
+<circle class="dot" cx="150.0" cy="83.0" r="6"/>
+<circle class="dot" cx="230.0" cy="83.0" r="6"/>
+<circle class="dot" cx="70.0" cy="148.0" r="6"/>
+<circle class="dot" cx="150.0" cy="148.0" r="6"/>
+<circle class="dot" cx="230.0" cy="148.0" r="6"/>
+<circle class="nf" cx="150.0" cy="203.0" r="6"/>
+<text x="150" y="238">λx. x (I I) (I I) (I I)</text>
+<path class="e" d="M450.0 18.0L410.4 53.6"/>
+<path class="h" d="M406.7 57.0L410.4 47.6L416.4 54.3Z"/>
+<path class="e" d="M450.0 18.0L519.5 78.8"/>
+<path class="h" d="M523.2 82.1L513.5 79.5L519.4 72.8Z"/>
+<path class="e" d="M400.0 63.0L376.7 105.7"/>
+<path class="h" d="M374.3 110.1L374.7 100.0L382.6 104.4Z"/>
+<path class="e" d="M400.0 63.0L423.3 105.7"/>
+<path class="h" d="M425.7 110.1L417.4 104.4L425.3 100.0Z"/>
+<path class="e" d="M530.0 88.0L460.2 153.4"/>
+<path class="h" d="M456.6 156.8L460.1 147.4L466.2 154.0Z"/>
+<path class="e" d="M370.0 118.0L437.8 156.1"/>
+<path class="h" d="M442.2 158.6L432.1 158.1L436.5 150.3Z"/>
+<path class="e" d="M430.0 118.0L444.3 150.2"/>
+<path class="h" d="M446.3 154.8L438.6 148.4L446.8 144.7Z"/>
+<path class="e" d="M450.0 163.0L450.0 199.0"/>
+<path class="h" d="M450.0 204.0L445.5 195.0L454.5 195.0Z"/>
+<circle class="start" cx="450.0" cy="18.0" r="6"/>
+<circle class="dot" cx="400.0" cy="63.0" r="6"/>
+<circle class="dot" cx="530.0" cy="88.0" r="6"/>
+<circle class="dot" cx="370.0" cy="118.0" r="6"/>
+<circle class="dot" cx="430.0" cy="118.0" r="6"/>
+<circle class="dot" cx="450.0" cy="163.0" r="6"/>
+<circle class="nf" cx="450.0" cy="213.0" r="6"/>
+<text x="450" y="238">(λx. x x) (I I)</text>
+<path class="e" d="M660.0 80.0L706.0 80.0"/>
+<path class="h" d="M711.0 80.0L702.0 84.5L702.0 75.5Z"/>
+<path class="e" d="M660.0 80.0L660.0 136.0"/>
+<path class="h" d="M660.0 141.0L655.5 132.0L664.5 132.0Z"/>
+<path class="e" d="M720.0 80.0L766.0 80.0"/>
+<path class="h" d="M771.0 80.0L762.0 84.5L762.0 75.5Z"/>
+<path class="e" d="M720.0 80.0L720.0 136.0"/>
+<path class="h" d="M720.0 141.0L715.5 132.0L724.5 132.0Z"/>
+<path class="e" d="M660.0 150.0L706.0 150.0"/>
+<path class="h" d="M711.0 150.0L702.0 154.5L702.0 145.5Z"/>
+<path class="e" d="M780.0 80.0L826.0 80.0"/>
+<path class="h" d="M831.0 80.0L822.0 84.5L822.0 75.5Z"/>
+<path class="e" d="M780.0 80.0L780.0 136.0"/>
+<path class="h" d="M780.0 141.0L775.5 132.0L784.5 132.0Z"/>
+<path class="e" d="M720.0 150.0L766.0 150.0"/>
+<path class="h" d="M771.0 150.0L762.0 154.5L762.0 145.5Z"/>
+<path class="e" d="M840.0 80.0L840.0 136.0"/>
+<path class="h" d="M840.0 141.0L835.5 132.0L844.5 132.0Z"/>
+<path class="e" d="M780.0 150.0L826.0 150.0"/>
+<path class="h" d="M831.0 150.0L822.0 154.5L822.0 145.5Z"/>
+<path class="m" d="M851.0 80.0h36"/>
+<path class="m" d="M851.0 150.0h36"/>
+<circle class="start" cx="660.0" cy="80.0" r="6"/>
+<circle class="dot" cx="720.0" cy="80.0" r="6"/>
+<circle class="dot" cx="660.0" cy="150.0" r="6"/>
+<circle class="dot" cx="780.0" cy="80.0" r="6"/>
+<circle class="dot" cx="720.0" cy="150.0" r="6"/>
+<circle class="dot" cx="840.0" cy="80.0" r="6"/>
+<circle class="dot" cx="780.0" cy="150.0" r="6"/>
+<circle class="dot" cx="840.0" cy="150.0" r="6"/>
+<text x="750" y="238">λx. x (ω₃ ω₃) (I I)</text>
+<path class="e" d="M145.0 314.0C116.0 272.0 184.0 272.0 159.0 307.0"/>
+<path class="h" d="M154.0 314.0l9.5 -5l-1.5 -4.5l-5.5 -1Z"/>
+<circle class="start" cx="150.0" cy="320.0" r="6"/>
+<text x="150" y="385">Ω</text>
+<path class="e" d="M370.0 314.0C341.0 272.0 409.0 272.0 384.0 307.0"/>
+<path class="h" d="M379.0 314.0l9.5 -5l-1.5 -4.5l-5.5 -1Z"/>
+<path class="e" d="M375.0 320.0L436.0 320.0"/>
+<path class="h" d="M441.0 320.0L432.0 324.5L432.0 315.5Z"/>
+<path class="e" d="M445.0 314.0C416.0 272.0 484.0 272.0 459.0 307.0"/>
+<path class="h" d="M454.0 314.0l9.5 -5l-1.5 -4.5l-5.5 -1Z"/>
+<path class="e" d="M450.0 320.0L511.0 320.0"/>
+<path class="h" d="M516.0 320.0L507.0 324.5L507.0 315.5Z"/>
+<circle class="start" cx="375.0" cy="320.0" r="6"/>
+<circle class="dot" cx="450.0" cy="320.0" r="6"/>
+<circle class="nf" cx="525.0" cy="320.0" r="6"/>
+<text x="450" y="385">K I Ω</text>
+<path class="e" d="M660.0 320.0L706.0 320.0"/>
+<path class="h" d="M711.0 320.0L702.0 324.5L702.0 315.5Z"/>
+<path class="e" d="M720.0 320.0L766.0 320.0"/>
+<path class="h" d="M771.0 320.0L762.0 324.5L762.0 315.5Z"/>
+<path class="e" d="M780.0 320.0L826.0 320.0"/>
+<path class="h" d="M831.0 320.0L822.0 324.5L822.0 315.5Z"/>
+<path class="m" d="M851.0 320.0h36"/>
+<circle class="start" cx="660.0" cy="320.0" r="6"/>
+<circle class="dot" cx="720.0" cy="320.0" r="6"/>
+<circle class="dot" cx="780.0" cy="320.0" r="6"/>
+<circle class="dot" cx="840.0" cy="320.0" r="6"/>
+<text x="750" y="385">ω₃ ω₃</text>
+</svg>
