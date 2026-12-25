@@ -13,7 +13,8 @@
 [de Bruijn](terms/debruijn.md) ·
 [diagrams](terms/diagram.md) ·
 [evaluation](terms/nbe.md) ·
-[busy beaver](terms/busy_beaver.md)
+[busy beaver](terms/busy_beaver.md) ·
+[reduction graphs](terms/graphs.md)
 
 **[types](types)**
 [simple](types/stlc.md) ·
