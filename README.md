@@ -42,6 +42,8 @@ To start somewhere: [capture](terms/capture.md), [de Bruijn](terms/debruijn.md),
 
 **[conjectures](conjectures.md)**, some with a claimed answer.
 
+**[proofs](proofs/erdos-811)**, Erdős 811 for K₅ and K₆, in Lean with Mathlib.
+
 [![Six reduction graphs: a cube, a copied redex, an infinite ladder, two graphs with loops, and a ray](terms/graphs.svg)](terms/graphs.md)
 
 ```sh
