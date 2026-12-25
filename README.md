@@ -23,6 +23,7 @@
 [Church encodings](types/church.md)
 
 **[theorems](theorems)**
+[Church–Rosser](theorems/confluence.md) ·
 [typed programs halt](theorems/halts.md) ·
 [fixpoints and Curry's paradox](theorems/fixpoint.md) ·
 [Lawvere](theorems/lawvere.md) ·
