@@ -1,0 +1,43 @@
+# Busy beaver
+
+How much can a term of size `n` say? The code is in [busy_beaver.ml](busy_beaver.ml).
+
+```math
+\mathrm{BB}\lambda(n) = \max\,\{\, |\mathrm{nf}(M)| \;:\; M \text{ closed},\; |M| = n,\; M \text{ has a normal form} \,\}
+```
+
+The size is the number of bits in John Tromp's binary λ-calculus, and the maximum is 0 when there is no such term.
+
+```math
+|\lambda.\, M| = 2 + |M| \qquad |M\; N| = 2 + |M| + |N| \qquad |n| = n + 2
+```
+
+## Boring, and then not
+
+```text
+n     ...  19  20  21  22  23  24  25  26  27  28   29   30   31   32    33      34
+BBλ   ...  19  20  22  24  26  30  42  52  44  58  223  160  267  298  1812  327686
+```
+
+For a while the best thing to do is nothing, the largest normal form is a term that is already normal. At 21 it starts to pay off to compute. The next one after the table is 38127987424941, and the one after that has 78 digits.
+
+The program finds the values up to 25 by trying every closed term. The table is from [A333479](https://oeis.org/A333479).
+
+## Why there is no program for it
+
+Suppose that a computable `g` has `g(n) ≥ BBλ(n)` for every `n`. It can be taken to be monotone, just use the maximum of the values so far.
+
+```text
+1. some closed term M(n) normalizes to a numeral larger than g(n)
+2. |M(n)| = c + O(log n), write n in binary inside of it
+3. for n large enough, m = |M(n)| ≤ n
+4. |nf(M(n))| > g(n) ≥ g(m) ≥ BBλ(m)
+5. but M(n) has size m, so |nf(M(n))| ≤ BBλ(m)
+```
+
+So each value is a theorem of its own. The search here gives up after some number of steps, alone it only gives a lower bound. The terms where it gave up are listed as such, and the upper bound is from Tromp.
+
+## References
+
+- T. Radó, *On non-computable functions*, 1962.
+- J. Tromp, *Binary Lambda Calculus and Combinatory Logic*, 2008.
