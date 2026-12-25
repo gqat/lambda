@@ -3,7 +3,7 @@
 To normalize a term, run it, then ask the result what it looks like. The code is in [nbe.ml](nbe.ml).
 
 ```math
-\mathrm{nf}(M) \;=\; \mathrm{quote}_0\,(\llbracket M \rrbracket_{\varnothing})
+\mathrm{nf}(M) \;=\; \mathrm{quote}_0\,([\![ M ]\!]_{\varnothing})
 ```
 
 ## Syntax
@@ -19,13 +19,13 @@ Env      ρ    ::= ∅ | ρ, V
 
 ```math
 \begin{aligned}
-\llbracket n \rrbracket_\rho &= \rho(n) \\
-\llbracket \lambda.\, M \rrbracket_\rho &= \langle \rho,\, \lambda.\, M \rangle \\
-\llbracket M\; N \rrbracket_\rho &= \llbracket M \rrbracket_\rho \cdot \llbracket N \rrbracket_\rho
+[\![ n ]\!]_\rho &= \rho(n) \\
+[\![ \lambda.\, M ]\!]_\rho &= \langle \rho,\, \lambda.\, M \rangle \\
+[\![ M\; N ]\!]_\rho &= [\![ M ]\!]_\rho \cdot [\![ N ]\!]_\rho
 \end{aligned}
 \qquad
 \begin{aligned}
-\langle \rho,\, \lambda.\, M \rangle \cdot V &= \llbracket M \rrbracket_{\rho, V} \\
+\langle \rho,\, \lambda.\, M \rangle \cdot V &= [\![ M ]\!]_{\rho, V} \\
 s \cdot V &= s\; V
 \end{aligned}
 ```
@@ -34,7 +34,7 @@ s \cdot V &= s\; V
 
 ```math
 \begin{aligned}
-\mathrm{quote}_k\,\langle \rho,\, \lambda.\, M \rangle &= \lambda.\, \mathrm{quote}_{k+1}\,(\llbracket M \rrbracket_{\rho, x_k}) \\
+\mathrm{quote}_k\,\langle \rho,\, \lambda.\, M \rangle &= \lambda.\, \mathrm{quote}_{k+1}\,([\![ M ]\!]_{\rho, x_k}) \\
 \mathrm{quote}_k\,(x_l) &= k - l - 1 \\
 \mathrm{quote}_k\,(s\; V) &= (\mathrm{quote}_k\, s)\; (\mathrm{quote}_k\, V)
 \end{aligned}

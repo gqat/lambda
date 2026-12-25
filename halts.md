@@ -22,15 +22,15 @@ Say what it means for a value to be good, by recursion on the type.
 
 ```math
 \begin{aligned}
-\llbracket \mathbb{B} \rrbracket &= \{\mathsf{true}, \mathsf{false}\} \\
-\llbracket A \to B \rrbracket &= \{\, \langle \rho, \lambda.\, M \rangle \;\mid\; \forall a \in \llbracket A \rrbracket.\; \exists b \in \llbracket B \rrbracket.\; \rho, a \vdash M \Downarrow b \,\}
+[\![ \mathbb{B} ]\!] &= \{\mathsf{true}, \mathsf{false}\} \\
+[\![ A \to B ]\!] &= \{\, \langle \rho, \lambda.\, M \rangle \;\mid\; \forall a \in [\![ A ]\!].\; \exists b \in [\![ B ]\!].\; \rho, a \vdash M \Downarrow b \,\}
 \end{aligned}
 ```
 
 A good function is one that halts on good arguments. Then the stronger statement does go by induction on the typing.
 
 ```math
-\Gamma \vdash M : A \;\land\; \rho \in \llbracket \Gamma \rrbracket \;\implies\; \exists v \in \llbracket A \rrbracket.\; \rho \vdash M \Downarrow v
+\Gamma \vdash M : A \;\land\; \rho \in [\![ \Gamma ]\!] \;\implies\; \exists v \in [\![ A ]\!].\; \rho \vdash M \Downarrow v
 ```
 
 The application case, the one that was stuck, is now one line, because the hypothesis about `M` is exactly that its body halts.
