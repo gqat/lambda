@@ -19,9 +19,9 @@ x M N  →  x M N′     when N → N′
 
 The same goes for `x M₁ … Mₙ`. With `n` times `I I`, each one is reduced or not, and that is the `n`-cube, with `2ⁿ` vertices and `n 2ⁿ⁻¹` edges.
 
-`ω₃ = λx. x x x`, and `ω₃ ω₃` has always exactly one redex, the one on the left, and each step makes the term longer. The graph is a ray. A ray times an edge is a ladder that never ends.
+`ω₃ = λx. x x x`, and `ω₃ ω₃` only reaches terms `ω₃ ω₃ … ω₃`. `ω₃` is normal, so the only redex is the first pair, and reducing it adds one more `ω₃`. The graph is a ray. A ray times an edge is a ladder that never ends.
 
-Redexes that are not apart do not make a cube. In `(λx. x x) (I I)` there are two, but the outer one copies the inner one, so one way to `I` has three steps and the other has four.
+Redexes that are not apart need not make a cube. In `(λx. x x) (I I)` there are two, but the outer one copies the inner one, so one way to `I` has three steps and the other has four.
 
 ## Loops
 
