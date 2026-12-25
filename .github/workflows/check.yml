@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest
@@ -17,11 +21,19 @@ jobs:
       - uses: ocaml/setup-ocaml@v3
         with:
           ocaml-compiler: "5.5"
+      - uses: haskell-actions/setup@v2
+        with:
+          ghc-version: "9.10.3"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.elan
+          key: elan-${{ runner.os }}-${{ hashFiles('lean-toolchain') }}
       - name: Install Lean
         run: |
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh -o elan-init.sh
-          sh elan-init.sh -y --default-toolchain "$(cat lean-toolchain)"
-          rm elan-init.sh
+          if [ ! -x "$HOME/.elan/bin/lean" ]; then
+            curl -sSfL https://raw.githubusercontent.com/leanprover/elan/v4.5.0/elan-init.sh -o /tmp/elan-init.sh
+            sh /tmp/elan-init.sh -y --default-toolchain "$(cat lean-toolchain)"
+          fi
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - run: opam exec -- sh check.sh
       - name: The drawing is up to date

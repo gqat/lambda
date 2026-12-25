@@ -45,7 +45,7 @@ Terms and types are the same thing. The context has declarations `x : A` and def
 
 A `let` can also be checked, with `⇐` in the last premise and in the conclusion. Its body knows the value of `x`, not only the type, and that is how `add 2 2` gets to compute.
 
-The rule with `A ≡ B` is where the evaluator from [nbe.md](nbe.md) comes in, run both and compare. Here the comparison also has η, `M ≡ λx. M x`, and `0 + n = n` needs it.
+The rule with `A ≡ B` is where the evaluator from [nbe.md](../terms/nbe.md) comes in, run both and compare. Here the comparison also has η, `M ≡ λx. M x`, and `0 + n = n` needs it.
 
 ## Equality from nothing
 

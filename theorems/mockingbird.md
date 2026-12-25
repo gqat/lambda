@@ -32,7 +32,7 @@ A sage is a single bird `Θ` such that `Θ x` is a fixed point of `x`, for every
 
 The quantifiers moved. With a lark it is easy, `Θ = B M L`, because `B M L x = M (L x) = L x (L x) = x (L x (L x))`.
 
-With only `B` and `M`, there is an `x` stuck in the middle of `M (B x M)`, and nobody around who can take it out. Smullyan asked if there is another way in 1985. See [conjectures.md](conjectures.md).
+With only `B` and `M`, there is an `x` stuck in the middle of `M (B x M)`, and nobody around who can take it out. Smullyan asked if there is another way in 1985. See [conjectures.md](../conjectures.md).
 
 ## References
 

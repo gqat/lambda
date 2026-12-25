@@ -58,7 +58,7 @@ Three switches, eight systems. With one sort and `∗ : ∗` it is `λ∗`, wher
 \end{aligned}
 ```
 
-`SN → WN` is proved in the file. For untyped terms the converse is false, `(λx. λy. x) z Ω` can stop at `z` or go on forever. For all pure type systems, `WN → SN` is the Barendregt–Geuvers–Klop conjecture. `pts.lean` has the statement, and [conjectures.md](conjectures.md) what is known about it.
+`SN → WN` is proved in the file. For untyped terms the converse is false, `(λx. λy. x) z Ω` can stop at `z` or go on forever. For all pure type systems, `WN → SN` is the Barendregt–Geuvers–Klop conjecture. `pts.lean` has the statement, and [conjectures.md](../conjectures.md) what is known about it.
 
 ```lean
 def BarendregtGeuversKlop : Prop := ∀ P : Spec, P.WN → P.SN

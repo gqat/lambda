@@ -1,6 +1,6 @@
-# Simply Typed λ-Calculus
+# Simple types
 
-Simple types rule out terms like `true false` and `λx. x x` before running them. Bidirectional checking splits typing into synthesis and checking so lambdas do not need parameter annotations when their type is already known from the surrounding context (Pierce and Turner, *Local Type Inference*, ACM TOPLAS, 2000; Dunfield and Krishnaswami, *Bidirectional Typing*, ACM Computing Surveys, 2021). The code is in [stlc.ml](stlc.ml).
+A λ does not say the type of its argument, so somebody else has to. Either the type comes out of the term, or it goes in. The code is in [stlc.ml](stlc.ml).
 
 ## Syntax
 
@@ -16,8 +16,6 @@ M, N, L \;::=\; x \;\mid\; \lambda x.\, M \;\mid\; M\; N \;\mid\; (M : A) \;\mid
 \Gamma \;::=\; \cdot \;\mid\; \Gamma, x : A
 ```
 
-Arrow types associate to the right: `A → B → C` means `A → (B → C)`.
-
 ## Reduction
 
 ```math
@@ -32,18 +30,12 @@ Arrow types associate to the right: `A → B → C` means `A → (B → C)`.
 \frac{}{\mathrm{if}\; \mathrm{false}\; \mathrm{then}\; N\; \mathrm{else}\; L \;\longrightarrow\; L}\;\mathrm{IfFalse}
 ```
 
-Every well-typed term in the simply typed λ-calculus is strongly normalizing (Tait, *Intensional Interpretations of Functionals of Finite Type I*, Journal of Symbolic Logic, 1967).
-
 ## Typing
 
-There are two judgments:
-
 ```text
-Γ ⊢ M ⇒ A     infer (synthesize) the type A of M
-Γ ⊢ M ⇐ A     check M against the known type A
+Γ ⊢ M ⇒ A     the type comes out
+Γ ⊢ M ⇐ A     the type goes in
 ```
-
-Inference rules:
 
 ```math
 \frac{x : A \in \Gamma}{\Gamma \vdash x \Rightarrow A}\;\mathrm{Var}
@@ -63,8 +55,6 @@ Inference rules:
 \frac{\Gamma \vdash M \Leftarrow \mathbb{B} \qquad \Gamma \vdash N \Rightarrow A \qquad \Gamma \vdash L \Leftarrow A}{\Gamma \vdash \mathrm{if}\; M\; \mathrm{then}\; N\; \mathrm{else}\; L \Rightarrow A}\;\mathrm{If}\Rightarrow
 ```
 
-Checking rules:
-
 ```math
 \frac{\Gamma, x : A \vdash M \Leftarrow B}{\Gamma \vdash \lambda x.\, M \Leftarrow A \to B}\;\mathrm{Lam}
 \qquad
@@ -75,14 +65,21 @@ Checking rules:
 \frac{\Gamma \vdash M \Rightarrow A \qquad A = B}{\Gamma \vdash M \Leftarrow B}\;\mathrm{Sub}
 ```
 
-## Where annotations are needed
-
-Below, `not` is `λx. if x then false else true` with its annotation. Lambdas have no `⇒` rule. They only work in checking positions, such as inside `(M : A)`, as the argument of an application, or in the branches of a checked `if`.
+## Who knows the type
 
 ```text
-(λx. x) true               rejected: the head of an application must be inferred
-((λx. x) : 𝔹 → 𝔹) true    accepted: ⇒ 𝔹
-twice (λx. not x) true     accepted: twice has type (𝔹 → 𝔹) → 𝔹 → 𝔹, so its argument is checked
+(λx. x) true               rejected, nobody knows the type of x
+((λx. x) : 𝔹 → 𝔹) true    accepted, the annotation knows
+twice (λx. not x) true     accepted, twice : (𝔹 → 𝔹) → 𝔹 → 𝔹 knows
 ```
 
-Even with an annotation, `λx. x x` has no simple type. If `x : A`, then `x x` requires `A` to be an arrow type `A → B`, so `A = A → B`. That is impossible for finite types, because `A → B` strictly contains `A`.
+Here `not` is `λx. if x then false else true` with its annotation.
+
+No annotation saves `λx. x x`. If `x : A`, then `A = A → B`, and no finite type is inside of itself.
+
+What the types buy is in [halts.md](../theorems/halts.md).
+
+## References
+
+- B. C. Pierce, D. N. Turner, *Local type inference*, 2000.
+- J. Dunfield, N. Krishnaswami, *Bidirectional typing*, 2021.

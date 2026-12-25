@@ -156,7 +156,8 @@ let () =
     @ [ ("Y", y); ("Ω", omega $ omega); ("2 2 2 2", tower) ]
   in
   let text = show (List.map (fun (name, term) -> (name, drawing term)) named) in
-  Out_channel.with_open_bin "diagram.svg" (fun file ->
+  let path = Filename.concat (Filename.dirname Sys.argv.(0)) "diagram.svg" in
+  Out_channel.with_open_bin path (fun file ->
       Out_channel.output_string file text);
-  check "diagram.svg" (Sys.file_exists "diagram.svg");
+  check "diagram.svg" (Sys.file_exists path);
   if !failed then exit 1
