@@ -1,0 +1,17 @@
+name = "erdos_811"
+defaultTargets = ["RainbowK"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "RainbowK"
+srcDir = "."
+globs = ["RainbowK.+"]
