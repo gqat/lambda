@@ -21,6 +21,7 @@
 [typed terms](types/typed.md) ·
 [Hindley–Milner](types/hindley_milner.md) ·
 [System F](types/system_f.md) ·
+[multi types](types/multi.md) ·
 [dependent](types/dependent.md) ·
 [pure type systems](types/pts.md) ·
 [Church encodings](types/church.md)
@@ -32,7 +33,8 @@
 [Lawvere](theorems/lawvere.md) ·
 [Scott](theorems/scott.md) ·
 [Böhm](theorems/bohm.md) ·
-[two birds](theorems/mockingbird.md)
+[two birds](theorems/mockingbird.md) ·
+[parallel or](theorems/parallel_or.md)
 
 **[conjectures](conjectures.md)**, some with a claimed answer.
 
