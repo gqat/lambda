@@ -46,7 +46,7 @@ P \lor Q &\;\leftrightarrow\; \forall R.\; (P \to R) \to (Q \to R) \to R \\
 \end{aligned}
 ```
 
-From left to right, choose `R` to be the thing itself. It is `n Church` again, and here it is allowed.
+From right to left, choose `R` to be the thing itself. It is `n Church` again, and here it is allowed.
 
 ## References
 

@@ -6,7 +6,7 @@ Things that are easy to write down. The status is from December 2026, and a prep
 |---|---|---|
 | [1](#1-weak-implies-strong) | does `WN` imply `SN` for every pure type system? | yes for β, by a 2026 preprint with a Lean proof |
 | [2](#2-a-sage-from-two-birds) | is there a fixed point combinator made of `B` and `M`? | no, by a 2026 preprint |
-| [3](#3-higher-kinds-type-nothing-new) | does `Fω` type more terms than its first level? | no, claimed by a manuscript |
+| [3](#3-higher-kinds-type-nothing-new) | does `Fω` type more terms than its first level? | no, by a 2026 preprint with a Lean proof |
 | [4](#4-the-koan) | is there an easy reason for `λ→` to terminate? | open, if it is a question |
 | [5](#5-the-next-busy-beaver) | what is `BBλ(37)`? | not in the table |
 
@@ -16,7 +16,7 @@ Things that are easy to write down. The status is from December 2026, and a prep
 \forall P \in \mathrm{PTS}.\quad P \models \mathrm{WN} \implies P \models \mathrm{SN}
 ```
 
-If every typable term has one way to stop, does every way stop? This is the Barendregt–Geuvers–Klop conjecture. All the known systems that are not strongly normalizing are not weakly normalizing either.
+If every typable term has one way to stop, does every way stop? This is the Barendregt–Geuvers–Klop conjecture. All the known pure type systems that are not strongly normalizing are not weakly normalizing either.
 
 The statement is written in Lean in [pts.lean](types/pts.lean), together with the easy direction. In September 2026 [a preprint](https://github.com/openai/math/tree/main/preprints/Weak-and-strong-normalization-in-pure-type-systems-September-25-2026) written by an OpenAI model claims a proof for β, and [comes with a formalization](https://github.com/openai/math/blob/main/lean/docs/245.md) in Lean. Nothing here depends on it. The question for βη is a different one, and that preprint does not answer it.
 
@@ -42,7 +42,7 @@ If the equality is replaced by `Θ x ⟶* x (Θ x)` the answer is no, by Statman
 
 System F has types that depend on types only through `∀`. `F¹ω` adds functions from types to types, the next level adds functions on those, and `Fω` is all the levels together. Erase the types and look only at the untyped term that is left, `|M|`. Urzyczyn conjectured that nothing new shows up after the first level. A proof was published in 1997 and it was wrong.
 
-There is [a manuscript](https://github.com/Galuisss/papers) by Xuyang Peng claiming the collapse. It has no published review yet.
+Xuyang Peng has [a preprint](https://hexagonmath.org/2612.01358v1) claiming the collapse, with [the proofs in Lean](https://github.com/Galuisss/fomega-typability-lean). Nothing here depends on it either.
 
 - [TLCA open problem 12](https://tlca.di.unito.it/opltlca/opltlcasu19.html)
 

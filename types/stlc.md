@@ -1,6 +1,6 @@
 # Simple types
 
-A λ does not say the type of its argument, so somebody else has to. Either the type comes out of the term, or it goes in. The code is in [stlc.ml](stlc.ml).
+A λ does not say the type of its argument. This checker does not guess, so somebody else has to say it. Either the type comes out of the term, or it goes in. The code is in [stlc.ml](stlc.ml).
 
 ## Syntax
 
@@ -68,7 +68,7 @@ M, N, L \;::=\; x \;\mid\; \lambda x.\, M \;\mid\; M\; N \;\mid\; (M : A) \;\mid
 ## Who knows the type
 
 ```text
-(λx. x) true               rejected, nobody knows the type of x
+(λx. x) true               rejected, nobody said the type of x
 ((λx. x) : 𝔹 → 𝔹) true    accepted, the annotation knows
 twice (λx. not x) true     accepted, twice : (𝔹 → 𝔹) → 𝔹 → 𝔹 knows
 ```

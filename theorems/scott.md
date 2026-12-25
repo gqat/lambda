@@ -1,8 +1,8 @@
 # Scott's theorem
 
-No λ-term can tell anything interesting about λ-terms. This one is on paper only.
+No λ-term can decide anything interesting about λ-terms. This one is on paper only.
 
-**Theorem.** Let `A` be a set of closed terms such that `M ∈ A` and `M ≡β N` imply `N ∈ A`. If `A` is decidable, then it is empty or it has everything.
+**Theorem.** Let `A` be a set of closed terms such that, for `N` closed, `M ∈ A` and `M ≡β N` imply `N ∈ A`. If `A` is decidable, then it is empty or it has every closed term.
 
 ## Terms that read terms
 
@@ -58,14 +58,14 @@ Both are impossible. ∎
 ## What is lost
 
 ```text
-{ M | M has a normal form }     not decidable
-{ M | M ≡β λx. x }              not decidable, so neither is ≡β
-{ M | M ≡β Ω }                  not decidable either
+{ M closed | M has a normal form }     not decidable
+{ M closed | M ≡β λx. x }              not decidable, so neither is ≡β
+{ M closed | M ≡β Ω }                  not decidable either
 ```
 
-Each one is closed under `≡β`, has something in it, and misses something. So the type checker in [dependent.md](../types/dependent.md) only gets to compare terms by running them because, most of the time, they stop.
+Each one is closed under `≡β`, has something in it, and misses something. The type checker in [dependent.md](../types/dependent.md) compares terms by running them. By this theorem that cannot work for every term, it works for the ones that stop.
 
-The diagonal is the one in [lawvere.md](lawvere.md), with `D` playing the function without a fixed point.
+The diagonal is the one in [lawvere.md](lawvere.md), with `λx. D x b a` as the function without a fixed point.
 
 ## References
 

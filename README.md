@@ -32,7 +32,7 @@
 [Scott](theorems/scott.md) ·
 [two birds](theorems/mockingbird.md)
 
-**[conjectures](conjectures.md)**, some of them with an answer now.
+**[conjectures](conjectures.md)**, some with a claimed answer.
 
 ```sh
 sh check.sh        # runs the examples, checks the proofs

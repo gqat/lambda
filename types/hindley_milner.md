@@ -1,6 +1,6 @@
 # Hindley–Milner
 
-[Simple types](stlc.md) need annotations, [System F](system_f.md) needs even more of them. In between there is a place where no annotation is needed, ever. The code is in [hindley_milner.hs](hindley_milner.hs).
+The checker for [simple types](stlc.md) asks for annotations, the one for [System F](system_f.md) asks for even more. In between there is a system with some polymorphism and no annotations, ever. The code is in [hindley_milner.hs](hindley_milner.hs).
 
 ## Syntax
 
@@ -26,7 +26,13 @@ The `∀` is only at the outside, never inside of an arrow. That is the trade.
 \frac{\Gamma \vdash M : A \to B \quad \Gamma \vdash N : A}{\Gamma \vdash M\; N : B}
 ```
 
-They reduce to the same thing, and only one of them has a type.
+```math
+\frac{}{\Gamma \vdash \mathsf{true}, \mathsf{false} : \mathbb{B}}
+\qquad
+\frac{\Gamma \vdash M : \mathbb{B} \quad \Gamma \vdash N : A \quad \Gamma \vdash L : A}{\Gamma \vdash \mathsf{if}\; M\; \mathsf{then}\; N\; \mathsf{else}\; L : A}
+```
+
+`let x = M in N` and `(λx. N) M` reduce to the same thing, and sometimes only the first one has a type.
 
 ```text
 let id = λx. x in id id      a → a

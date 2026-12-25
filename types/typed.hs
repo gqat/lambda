@@ -187,7 +187,7 @@ main = do
   check "2 + 3" (toInt (run (termAdd $$ church 2 $$ church 3))) 5
   check "6 × 7" (toInt (run (termMul $$ church 6 $$ church 7))) 42
 
-  -- terms rejected by stlc.ml cannot be constructed here at all:
+  -- these are ill-typed, and cannot be constructed here at all:
   --   TApply TTrue TFalse          needs Bool ~ (Bool -> b)
   --   lam (v0 $$ v0)               needs a ~ (a -> b)
   --   run v0                       needs Var '[] a, which has no constructors

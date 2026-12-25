@@ -26,6 +26,12 @@ A term is a typing derivation.
 \frac{\Gamma \vdash M : A \to B \quad \Gamma \vdash N : A}{\Gamma \vdash M\; N : B}
 ```
 
+```math
+\frac{}{\Gamma \vdash \mathsf{true}, \mathsf{false} : \mathbb{B}}
+\qquad
+\frac{\Gamma \vdash M : \mathbb{B} \quad \Gamma \vdash N : A \quad \Gamma \vdash L : A}{\Gamma \vdash \mathsf{if}\; M\; \mathsf{then}\; N\; \mathsf{else}\; L : A}
+```
+
 ## The types are the types
 
 ```math
@@ -41,7 +47,7 @@ So a function is a function and a boolean is a boolean. There is no type of valu
 ```text
                  stlc.ml                      typed.hs
 true false       expected arrow type          Bool is not Bool → b
-λx. x x          type mismatch                a is not a → b
+λx. x x          no annotation makes it pass  a is not a → b
 x                unbound variable x           Var '[] a is empty
 ```
 
