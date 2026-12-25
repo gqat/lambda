@@ -32,7 +32,7 @@ The output of the program writes `T8` for a tupler, `π0/8` for the selector of 
 
 A normal form is `λx₁ … xₙ. h M₁ … Mₖ`, a head `h` and more normal forms. To go into `Mᵢ` it is tempting to replace `h` by a selector. That breaks when `h` is the head again further down and has to do something else there.
 
-So no variable is ever a selector. Take `b` larger than the number of arguments plus the number of λs of any node of the two terms. The variable of level `l`, counting the λs from the outside starting at 0, becomes the tupler `Tₜ` with `t = b (l + 1)`. It only packs what it gets, and waits for `f` to say what to do with the package. Each occurrence gets its own `f`, later.
+So no variable is ever a selector. Over all the nodes of the two terms, take the largest number of arguments and the largest number of λs, maybe from different nodes, and let `b` be larger than their sum. The variable of level `l`, counting the λs from the outside starting at 0, becomes the tupler `Tₜ` with `t = b (l + 1)`. It only packs what it gets, and waits for `f` to say what to do with the package. Each occurrence gets its own `f`, later.
 
 ```math
 T_t\; M_1 \cdots M_k \quad\text{waits for}\quad d = t - k + 1 \quad\text{more arguments}
