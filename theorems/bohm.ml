@@ -80,11 +80,11 @@ type argument =
 
 let rec first_difference index lefts rights =
   match (lefts, rights) with
-  | left :: _, right :: _ when left <> right -> (index, left, right)
+  | left :: _, right :: _ when eta left <> eta right -> (index, left, right)
   | _ :: lefts, _ :: rights -> first_difference (index + 1) lefts rights
   | _ -> invalid_arg "no difference"
 
-(* left and right are different βη-normal forms under depth variables.
+(* left and right are β-normal forms under depth variables, not βη-equal.
    The variable of level l becomes a tupler of base * (l + 1),
    and no node has base arguments or more. *)
 let rec descend ~base ~depth left right =
@@ -125,8 +125,8 @@ let rec widest measure node =
 
 (* None when the two are βη-equal *)
 let separate left right =
-  let left = eta (tree left) and right = eta (tree right) in
-  if left = right then None
+  let left = tree left and right = tree right in
+  if eta left = eta right then None
   else
     let most measure = max (widest measure left) (widest measure right) in
     let args = most (fun node -> List.length node.args) in
@@ -286,7 +286,11 @@ let () =
   (* one side has to be η-expanded *)
   pair "λx y. x y y and λx. x"
     (lam (lam (v 1 $ v 0 $ v 0)))
-    (lam (v 0))
+    (lam (v 0));
+  (* λs that η would remove, they take arguments too *)
+  let long count = term (expand (count + 1) (tree (lam (v 0)))) in
+  pair "λx y₁..y₇. x y₁..y₇ and λx. x x" (long 7) (lam (v 0 $ v 0));
+  pair "λx y₁..y₈. x y₁..y₈ and λx y. x" (long 8) yes
 
 let () =
   let all =
@@ -308,6 +312,22 @@ let () =
     (Printf.sprintf "%d βη-normal forms up to size 6, %d ordered pairs"
        (List.length terms) !pairs)
     (!pairs > 0 && !wrong = 0);
+  let few =
+    List.filter
+      (fun node -> eta node = node)
+      (List.concat_map (forms ~depth:0) [ 1; 2; 3; 4 ])
+  in
+  let long node = term (expand (node.lambdas + 9) node) in
+  check "the forms up to size 4, one side with 9 more λs"
+    (List.for_all
+       (fun left ->
+         List.for_all
+           (fun right ->
+             left = right
+             || separated (long left) (term right)
+                && separated (term left) (long right))
+           few)
+       few);
   (* with their η-expansions, which must come back as equal *)
   check "a form and its η-reduct are not separated"
     (List.for_all

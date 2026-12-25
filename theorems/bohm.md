@@ -42,9 +42,9 @@ Since `0 ≤ k < b`, we have `b l < d − 1 ≤ b (l + 1)`. The number `d` alone
 
 ## The proof
 
-Take the η-normal forms of `M` and `N`, they are different. Now compare them from the root.
+Compare `M` and `N` from the root. On the way down the two sides are always β-normal and never βη-equal.
 
-**The λs.** If one side has fewer, η-expand it, `R = λy. R y`. With `n` λs on both sides, the first `n` arguments are the tuplers for those variables. The new variables are arguments of the head, so `k` stays below `b`.
+**The λs.** If one side has fewer, η-expand it, from `R` to `λy. R y`. Nothing is lost, given the next argument `P` both become `R P`. With `n` λs on both sides, the first `n` arguments are the tuplers for those variables. The new variables are arguments of the head, so `k` stays below `b`.
 
 **Different `d`.** The heads are different, or they are the same with different numbers of arguments. Say `M` waits for `d`, `N` waits for `d′`, and `d < d′`. Pass `z₁ … z_d′`.
 
@@ -57,7 +57,7 @@ T_{t'}\; \vec N\; z_1 \cdots z_{d'} &\longrightarrow^* z_{d'}\; \vec N\; z_1 \cd
 
 The two sides call different arguments. Make `z_d` the constant of that many arguments which returns `λx y. x`, make `z_d′` the one that returns `λx y. y`, and we are done. The case `d′ < d` is the mirror image.
 
-**Same `d`.** The head and `k` are the same, so some `Mᵢ` differs from `Nᵢ`. If all of them were equal, the side that was expanded would be equal to the other one, which would then have an η-redex. Pass `d − 1` unused arguments and then `πᵢ`.
+**Same `d`.** The head and `k` are the same, so some `Mᵢ` differs from `Nᵢ`. With "differs" meaning not βη-equal: if every `Mᵢ ≡βη Nᵢ`, then `M ≡βη N`, and it is not. Pass `d − 1` unused arguments and then `πᵢ`.
 
 ```math
 T_t\; M_1 \cdots M_k\; z_1 \cdots z_{d-1}\; \pi^t_i \;\longrightarrow^*\; M_i
@@ -77,12 +77,12 @@ P \equiv (\lambda x\, y.\, x)\; P\; Q \equiv M\; \vec P\; P\; Q = N\; \vec P\; P
 
 ## What is checked
 
-The program computes `P⃗` for a few pairs where the same variable is the head at several depths, and for every ordered pair of different closed βη-normal forms with at most 6 λs and variables. Each answer is checked by normalizing `M P⃗` and `N P⃗`.
+The program computes `P⃗` for a few pairs where the same variable is the head at several depths, and for every ordered pair of different closed βη-normal forms with at most 6 λs and variables. It also takes terms with λs that η would remove, like `λx y₁ … y₇. x y₁ … y₇` against `λx. x x`, since those λs eat arguments too. Each answer is checked by normalizing `M P⃗` and `N P⃗`.
 
 The tuplers are large, `b` times the depth. There are shorter arguments, this program does not look for them.
 
 ## References
 
-- C. Böhm, *Alcune proprietà delle forme normali nel λK-calcolo*, 1968.
+- C. Böhm, *Alcune proprietà delle forme normali nel λK-calcolo*, 1968, cited through the next one.
 - H. Barendregt, [*Gems of Corrado Böhm*](https://arxiv.org/abs/1812.02243), 2020.
 - B. Lynn, [*Böhm's Theorem*](https://crypto.stanford.edu/~blynn/lambda/bohm.html), with the tupler trick in Haskell.
