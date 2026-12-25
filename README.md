@@ -25,6 +25,7 @@
 [dependent](types/dependent.md) ·
 [pure type systems](types/pts.md) ·
 [Church encodings](types/church.md) ·
+[continuity](types/dialogue.md) ·
 [seven trees in one](types/seven_trees.md)
 
 **[theorems](theorems)**

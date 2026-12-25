@@ -30,10 +30,13 @@ The sum says which case it was, empty or not. Twenty of these moves go from `T�
 4 joins        →  T
 ```
 
-The first three lines add `T + T⁴` next to `T⁷`, the last three take `T⁴ + T⁷` away from next to `T`. In both there is some power that helps and comes back unchanged.
+The first three lines add `T + T⁴` next to `T⁷`, the last three take `T⁴ + T⁷` away from next to `T`. In both there is some power that helps and comes back unchanged, `T³` in the first and `T⁵` in the second.
 
 ```math
-T^{k+2} \cong T^{k+1} + T^{k+3} \cong T^k + T^{k+2} + T^{k+3}
+\begin{aligned}
+T^3 &\cong T^2 + T^4 \cong T + T^3 + T^4 \\
+T^5 &\cong T^4 + T^6 \cong T^4 + T^5 + T^7
+\end{aligned}
 ```
 
 It has to be a positive power, because `1` has no root to look at. Lower every exponent by one, as for `T⁶ ≅ 1`, and the fourth line wants to split `1`.
@@ -64,4 +67,4 @@ Blass gives a map with the same count of cases and the same depth, and says that
 
 ## References
 
-- A. Blass, [Seven trees in one](https://arxiv.org/abs/math/9405205), 1995.
+- A. Blass, [Seven trees in one](https://arxiv.org/abs/math/9405205), Journal of Pure and Applied Algebra, 1995.
