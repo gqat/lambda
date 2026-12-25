@@ -15,9 +15,9 @@ M, N, A, B ::= s | x | Π x : A. B | λ x : A. M | M N
 ```math
 \frac{(s_1, s_2) \in \mathcal{A}}{\varnothing \vdash s_1 : s_2}
 \qquad
-\frac{\Gamma \vdash A : s}{\Gamma, x : A \vdash x : A}
+\frac{\Gamma \vdash A : s \quad x \notin \Gamma}{\Gamma, x : A \vdash x : A}
 \qquad
-\frac{\Gamma \vdash M : B \quad \Gamma \vdash A : s}{\Gamma, x : A \vdash M : B}
+\frac{\Gamma \vdash M : B \quad \Gamma \vdash A : s \quad x \notin \Gamma}{\Gamma, x : A \vdash M : B}
 ```
 
 ```math
@@ -58,7 +58,7 @@ Three switches, eight systems. With one sort and `∗ : ∗` it is `λ∗`, wher
 \end{aligned}
 ```
 
-`SN → WN` is proved in the file. For untyped terms the converse is false, `(λx. λy. x) z Ω` can stop at `z` or go on forever. For all pure type systems, it is the Barendregt–Geuvers–Klop conjecture, and `pts.lean` has the statement.
+`SN → WN` is proved in the file. For untyped terms the converse is false, `(λx. λy. x) z Ω` can stop at `z` or go on forever. For all pure type systems, `WN → SN` is the Barendregt–Geuvers–Klop conjecture. `pts.lean` has the statement, and [conjectures.md](conjectures.md) what is known about it.
 
 ```lean
 def BarendregtGeuversKlop : Prop := ∀ P : Spec, P.WN → P.SN

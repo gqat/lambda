@@ -39,7 +39,7 @@ Well-formed types check that every free type variable is in `Δ`:
 \qquad
 \frac{\Delta \vdash A \qquad \Delta \vdash B}{\Delta \vdash A \to B}
 \qquad
-\frac{\Delta, \alpha \vdash A}{\Delta \vdash \forall \alpha.\, A}
+\frac{\Delta, \alpha \vdash A \qquad \alpha \notin \Delta}{\Delta \vdash \forall \alpha.\, A}
 ```
 
 Term typing:
@@ -55,10 +55,12 @@ Term typing:
 ```
 
 ```math
-\frac{\Delta, \alpha; \Gamma \vdash M : A}{\Delta; \Gamma \vdash \Lambda \alpha.\, M : \forall \alpha.\, A}\;\mathrm{TLam}
+\frac{\Delta, \alpha; \Gamma \vdash M : A \qquad \alpha \notin \Delta}{\Delta; \Gamma \vdash \Lambda \alpha.\, M : \forall \alpha.\, A}\;\mathrm{TLam}
 \qquad
 \frac{\Delta; \Gamma \vdash M : \forall \alpha.\, A \qquad \Delta \vdash B}{\Delta; \Gamma \vdash M\; [B] : A[\alpha := B]}\;\mathrm{TApp}
 ```
+
+The condition `α ∉ Δ` also keeps `α` out of `Γ`, since the types in `Γ` only use variables from `Δ`. It can always be satisfied by renaming.
 
 ## Impredicativity
 

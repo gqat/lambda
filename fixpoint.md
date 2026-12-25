@@ -8,7 +8,7 @@ S \;\cong\; S \to \alpha
 
 ## As a program
 
-With `S` a term can receive itself, so `x x` has a type.
+Only half of it is needed, that `S → α` goes into `S` and comes back the same. With `S` a term can receive itself, so `x x` has a type.
 
 ```text
 ω    =  λx. x x                          : S → α

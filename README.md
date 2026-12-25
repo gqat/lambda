@@ -49,7 +49,7 @@ One idea per file. The notes have the mathematics, the OCaml runs it, and Lean c
 \forall P \in \mathrm{PTS}.\quad P \models \mathrm{WN} \implies P \models \mathrm{SN}
 ```
 
-This one and a few more are in [conjectures.md](conjectures.md).
+Barendregt, Geuvers and Klop asked in the nineties, and an answer showed up in 2026. This one and a few more are in [conjectures.md](conjectures.md), with what is known about each.
 
 ## Running
 

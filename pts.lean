@@ -41,7 +41,8 @@ def shift (c : Nat) : Term S → Term S
   | lam A M => lam (A.shift c) (M.shift (c + 1))
   | app M N => app (M.shift c) (N.shift c)
 
-/-- M[k ≔ N], the variables above `k` go down by one. -/
+/-- M[k ≔ N], the variables above `k` go down by one.
+    `N` lives where `M` does, so it is shifted at each binder. -/
 def subst (M : Term S) (k : Nat) (N : Term S) : Term S :=
   match M with
   | sort s => sort s

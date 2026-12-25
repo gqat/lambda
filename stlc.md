@@ -77,7 +77,7 @@ Checking rules:
 
 ## Where annotations are needed
 
-Lambdas have no `⇒` rule. They only work in checking positions, such as inside `(M : A)`, as the argument of an application, or in the branches of a checked `if`.
+Below, `not` is `λx. if x then false else true` with its annotation. Lambdas have no `⇒` rule. They only work in checking positions, such as inside `(M : A)`, as the argument of an application, or in the branches of a checked `if`.
 
 ```text
 (λx. x) true               rejected: the head of an application must be inferred

@@ -13,7 +13,7 @@ refl Nat 5 : Eq Nat (add 2 2) 5      // rejected
 M, N, A, B ::= Type | x | (x : A) → B | λx. M | M N | x : A = M; N | (M : A)
 ```
 
-Terms and types are the same thing.
+Terms and types are the same thing. The context has declarations `x : A` and definitions `x : A = M`.
 
 ## Typing
 
@@ -39,7 +39,13 @@ Terms and types are the same thing.
 \frac{\Gamma \vdash M \Rightarrow A \quad A \equiv B}{\Gamma \vdash M \Leftarrow B}
 ```
 
-The last rule is where the evaluator from [nbe.md](nbe.md) comes in, `A ≡ B` is decided by running both.
+```math
+\frac{\Gamma \vdash A \Leftarrow \mathsf{Type} \quad \Gamma \vdash M \Leftarrow A \quad \Gamma, x : A = M \vdash N \Rightarrow B}{\Gamma \vdash (x : A = M;\, N) \Rightarrow B[x := M]}
+```
+
+A `let` can also be checked, with `⇐` in the last premise and in the conclusion. Its body knows the value of `x`, not only the type, and that is how `add 2 2` gets to compute.
+
+The rule with `A ≡ B` is where the evaluator from [nbe.md](nbe.md) comes in, run both and compare. Here the comparison also has η, `M ≡ λx. M x`, and `0 + n = n` needs it.
 
 ## Equality from nothing
 

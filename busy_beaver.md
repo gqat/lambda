@@ -28,14 +28,15 @@ The program finds the values up to 25 by trying every closed term. The table is 
 Suppose that a computable `g` has `g(n) ≥ BBλ(n)` for every `n`. It can be taken to be monotone, just use the maximum of the values so far.
 
 ```text
-1. some closed term M(n) normalizes to a numeral larger than g(n)
-2. |M(n)| = c + O(log n), write n in binary inside of it
+1. g is computable, so a closed term G takes n in binary
+   to the Church numeral of g(n) + 1
+2. M(n) = G n has size c + O(log n)
 3. for n large enough, m = |M(n)| ≤ n
-4. |nf(M(n))| > g(n) ≥ g(m) ≥ BBλ(m)
-5. but M(n) has size m, so |nf(M(n))| ≤ BBλ(m)
+4. |nf(M(n))| > g(n) ≥ g(m) ≥ BBλ(m)      a numeral k has size 5k + 6
+5. |nf(M(n))| ≤ BBλ(m)                    M(n) is closed and has size m
 ```
 
-So each value is a theorem of its own. The search here gives up after some number of steps, alone it only gives a lower bound. The terms where it gave up are listed as such, and the upper bound is from Tromp.
+So each value is a theorem of its own. The search here gives up when a term takes too many steps or grows too much, so alone it only gives a lower bound. It prints how many terms that was, and the upper bound is from Tromp.
 
 ## References
 
